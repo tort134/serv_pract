@@ -1,7 +1,7 @@
 <?php
 return [
     'driver' => 'mysql',
-    'host' => '127.127.126.31',
+    'host' => 'localhost',
     'database' => 'databaza',
     'username' => 'root',
     'password' => '',

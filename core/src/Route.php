@@ -50,6 +50,7 @@ class Route
     public function setPrefix(string $value = ''): self
     {
         $this->prefix = $value;
+
         return $this;
     }
 
@@ -88,6 +89,8 @@ class Route
         $routeInfo = $dispatcher->dispatch($httpMethod, $uri);
         switch ($routeInfo[0]) {
             case Dispatcher::NOT_FOUND:
+                echo "Requested URI: " . $_SERVER['REQUEST_URI'];
+                print_r($this->routes);
                 throw new Error('NOT_FOUND');
             case Dispatcher::METHOD_NOT_ALLOWED:
                 throw new Error('METHOD_NOT_ALLOWED');

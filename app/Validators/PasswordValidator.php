@@ -13,6 +13,7 @@ class PasswordValidator extends AbstractValidator
     {
         $password = (string)$this->value;
 
+        // Проверка длины
         if (strlen($password) < 6) {
             return false;
         }
