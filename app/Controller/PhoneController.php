@@ -31,8 +31,14 @@ class PhoneController
         $subscribers = Subscriber::all();
 
         if ($request->method === 'POST') {
+            // Преобразуем пустую строку в NULL
+            $data = $request->all();
+            if (isset($data['subscriber_id']) && $data['subscriber_id'] === '') {
+                $data['subscriber_id'] = null;
+            }
+
             $validator = new Validator(
-                $request->all(),
+                $data, // Используем обработанные данные
                 [
                     'number' => ['required', 'phone'],
                     'room_id' => ['required', 'exists:rooms,id'],
@@ -55,7 +61,7 @@ class PhoneController
                 ]);
             }
 
-            Phone::create($request->all());
+            Phone::create($data); // Используем обработанные данные
             app()->route->redirect('/phones');
         }
 
@@ -96,9 +102,9 @@ class PhoneController
         // Перенаправляем обратно
         app()->route->redirect('/phones');
     }
-    public function detachSubscriber($id)
+    public function detachSubscriber(string $id): void
     {
-        $phone = Phone::find($id);
+        $phone = Phone::find((int)$id); // Приводим к int если ID числовой
 
         if ($phone) {
             $phone->subscriber_id = null;

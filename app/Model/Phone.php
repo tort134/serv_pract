@@ -2,10 +2,13 @@
 
 namespace Model;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Phone extends Model
 {
+
+    use HasFactory;
     protected $table = 'phones';
     protected $fillable = ['number', 'room_id', 'subscriber_id'];
 
